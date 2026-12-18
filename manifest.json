@@ -1,0 +1,566 @@
+{
+  "name": "HGhub 实测可用插件集",
+  "description": "仅收录经真实 Rust/QuickJS 宿主解析、实际媒体解码，并按插件 ID 与目标域名去重的插件。",
+  "plugins": [
+    {
+      "id": "4kav",
+      "name": "4k-av",
+      "version": "1.0.4",
+      "description": "4kmp 影视源：首页、分类、搜索、详情与直链播放。",
+      "url": "plugins/4kav.js"
+    },
+    {
+      "id": "ai2048",
+      "name": "麻豆传媒AI",
+      "version": "0.1.1",
+      "description": "麻豆传媒AI（2048ai2.com/media）：AI 短剧首页三区、最近更新、原创精选分类，支持搜索、详情与 HLS 播放。",
+      "url": "plugins/ai2048.js"
+    },
+    {
+      "id": "auete.source",
+      "name": "Auete影视",
+      "version": "1.0.1",
+      "description": "Auete影视网（aeete.com）：首页五组热映/最新分区、五个频道与子频道分页、详情多线路；播放页把 m3u8 以 base64 内联，插件内解码。站内搜索需图形验证码，未提供搜索。",
+      "url": "plugins/auete.source.js"
+    },
+    {
+      "id": "av321.source",
+      "name": "321AV",
+      "version": "1.0.2",
+      "description": "321AV 站点数据源：首页分区、分类、搜索、详情与 HLS 直连。",
+      "url": "plugins/av321.source.js"
+    },
+    {
+      "id": "av591.source",
+      "name": "591AV",
+      "version": "1.0.2",
+      "description": "591AV / PPP.Porn（591av.ws）：首页五个分区、三十三个分类的 from 翻页、搜索、详情与 HLS 直链；取流带 Referer，并按地址里的时间戳声明有效期。",
+      "url": "plugins/av591.source.js"
+    },
+    {
+      "id": "avjb",
+      "name": "AVJB",
+      "version": "1.0.2",
+      "description": "AVJB（avjb.com）：分类（运行时从站点分类页解析）、搜索、免费视频 HLS 播放。会员/金币/VIP 内容游客无法播放，已在列表中过滤。",
+      "url": "plugins/avjb.js"
+    },
+    {
+      "id": "avtoday",
+      "name": "avtoday",
+      "version": "1.0.6",
+      "description": "avtoday：分类、搜索、详情与 HLS 播放。",
+      "url": "plugins/avtoday.js"
+    },
+    {
+      "id": "bl911",
+      "name": "911爆料网",
+      "version": "1.0.2",
+      "description": "911爆料网（吃瓜爆料、网红黑料）：图文文章列表与详情，以及帖子内嵌视频（DPlayer HLS）的分类、搜索、播放。封面按站点前端的 AES-CBC 图片协议解密。站点常换 CloudFront 地址，可在线路中切换或刷新。",
+      "url": "plugins/bl911.js"
+    },
+    {
+      "id": "cg91.source",
+      "name": "91吃瓜",
+      "version": "1.0.5",
+      "description": "91吃瓜网（91cg1.com）：视频分类分页、搜索、详情多段视频；正文封面是 AES-128-CBC 密文，交给宿主原生 transform 解密；播放走 DPlayer 配置里的 HLS 直链。",
+      "url": "plugins/cg91.source.js"
+    },
+    {
+      "id": "chengguo.source",
+      "name": "橙果短剧",
+      "version": "1.0.5",
+      "description": "橙果短剧（chengguodj.com）：首页分区、五个频道分页、搜索、详情与 HLS 直连；接口走 AES+签名，插件内自解。",
+      "url": "plugins/chengguo.source.js"
+    },
+    {
+      "id": "ck69.source",
+      "name": "黄色仓库",
+      "version": "1.0.1",
+      "description": "黄色仓库（69ck1）数据源：首页分区、五个分类、搜索、详情与 m3u8 直连。",
+      "url": "plugins/ck69.source.js"
+    },
+    {
+      "id": "dbku.source",
+      "name": "独播库",
+      "version": "1.0.2",
+      "description": "独播库（dbku.tv）：macCMS myui 站，首页八个分区、八个频道（地区/年代/类型/语言/排序筛选）、搜索、详情与 HLS 直连。播放页 player_data 的 Base64 + URL 编码自行还原，取流无鉴权、无时效签名。",
+      "url": "plugins/dbku.source.js"
+    },
+    {
+      "id": "dhvideo.source",
+      "name": "豆花电影网",
+      "version": "1.0.2",
+      "description": "豆花电影网（dhvideo.cc）：五个频道分页、搜索、多线路详情；播放走 /api/m3u8 跳转到 HLS，遇 sha1 工作量校验时插件内自行求解。",
+      "url": "plugins/dhvideo.source.js"
+    },
+    {
+      "id": "duobo",
+      "name": "多播 duobo",
+      "version": "1.0.4",
+      "description": "多播 duobo.vip（草老板）：站内文章按日期与主播名匹配到对象存储里的 mp4，直接播放；分类、主播聚合、搜索。首次进入要建索引（约 10 秒），之后缓存 12 小时。",
+      "url": "plugins/duobo.js"
+    },
+    {
+      "id": "fhapi.source",
+      "name": "番号资源站",
+      "version": "1.1.0",
+      "description": "番号资源站（fhapi9.com）：苹果CMS 采集接口直连 /api.php/provide/vod/，24 万条、32 个扁平分类。列表与详情都走 JSON 接口，不用解析页面；播放地址是 *.fhv2026.com 上的直连 HLS（清单 METHOD=NONE，明文 TS，无需请求头）。站里挂着的空目录按接口返回的条数自动剔除，不写死分类名。",
+      "url": "plugins/fhapi.source.js"
+    },
+    {
+      "id": "girigiri.source",
+      "name": "GiriGiri",
+      "version": "1.0.0",
+      "description": "GiriGiri 動畫（ani.girigirilove.com）：最新更新、搜尋、詳情與 m3u8/mp4 直鏈。",
+      "url": "plugins/girigiri.source.js"
+    },
+    {
+      "id": "gscenes",
+      "name": "基色短剧",
+      "version": "0.1.2",
+      "description": "基色短剧 GScenes（x4bny.cc）：BL / 真人 / AI 成人短剧，分类、搜索、详情与 HLS 播放。VIP 作品按协议返回 CONTENT_LOCKED。",
+      "url": "plugins/gscenes.js"
+    },
+    {
+      "id": "hanime",
+      "name": "Hanime1",
+      "version": "1.0.5",
+      "description": "Hanime1：分类、搜索、详情与直链播放。",
+      "url": "plugins/hanime.js"
+    },
+    {
+      "id": "hanime16.source",
+      "name": "H動漫 hanime16",
+      "version": "1.0.3",
+      "description": "hanime16 数据源：首页分区、类型与排序、搜索、详情，直连 1080P/720P/480P。",
+      "url": "plugins/hanime16.source.js"
+    },
+    {
+      "id": "haose",
+      "name": "好色TV",
+      "version": "1.0.4",
+      "description": "好色TV（boot.pirvmpmir.cc）：成人视频、好色短剧、好色黑料（图文帖内嵌视频）、精选分类与搜索。播放走站点 playback 接口，封面为 AES-CBC 加密图。",
+      "url": "plugins/haose.js"
+    },
+    {
+      "id": "heiliao.source",
+      "name": "黑料网",
+      "version": "1.0.3",
+      "description": "黑料网（heiliao.com）：首页最新、三十余个吃瓜分区、关键词搜索、详情与多线路 HLS 短剧。视频地址由服务端渲染进详情页的播放器配置，带 auth_key 直连，key 也是绝对地址。",
+      "url": "plugins/heiliao.source.js"
+    },
+    {
+      "id": "hhkan.source",
+      "name": "好好看",
+      "version": "1.0.6",
+      "description": "好好看（hhkan1.com）：首页分区、五个频道、关键词搜索、详情与多线路 HLS。站点用 cdndefend 的 JS 挑战挡爬虫，插件里把那道 SHA1 工作量证明直接算出来拿 cookie，全程不需要浏览器。",
+      "url": "plugins/hhkan.source.js"
+    },
+    {
+      "id": "hkdoll",
+      "name": "玩偶姐姐",
+      "version": "1.0.7",
+      "description": "玩偶姐姐：分类、搜索、详情与 XOR 解密播放。",
+      "url": "plugins/hkdoll.js"
+    },
+    {
+      "id": "hl365.source",
+      "name": "黑料不打烊",
+      "version": "1.1.0",
+      "description": "黑料不打烊（hl365.com）：Typecho + Mirages 主题，首页最新流、二十个吃瓜分区、关键词搜索、详情与分集 HLS。播放地址由服务端渲染进播放器 data-config，带 auth_key 直连，key 与切片都是绝对地址；auth_key 里的时间位只参与签名、不随时间失效，详情页按 90 秒复用。",
+      "url": "plugins/hl365.source.js"
+    },
+    {
+      "id": "hlws.source",
+      "name": "51黑料",
+      "version": "1.0.1",
+      "description": "51黑料网（51hlws.com）：首页分区、十四分类分页、搜索、详情与 HLS 直连；封面自动切到明文图源。",
+      "url": "plugins/hlws.source.js"
+    },
+    {
+      "id": "huangdou.source",
+      "name": "黄桃短剧",
+      "version": "1.0.1",
+      "description": "黄桃短剧（aihuangdou.com）AI 成人短剧 / 漫剧 / 魔改：分类、榜单、搜尋、分集与 HLS 直链。",
+      "url": "plugins/huangdou.source.js"
+    },
+    {
+      "id": "huangguo",
+      "name": "黄果短剧",
+      "version": "1.1.5",
+      "description": "黄果短剧：首页与分类按网站的黄果原创、精选推荐、最近上新、热播短剧、专题推荐排列；支持原创子分类与专题作品、搜索、详情和 HLS 播放，保留 AES 封面与分集缩略图。",
+      "url": "plugins/huangguo.js"
+    },
+    {
+      "id": "huangpp",
+      "name": "黄泡泡",
+      "version": "0.2.2",
+      "description": "黄泡泡（huangpaopao.club）：二次元里番/同人/3D 动画。游客即可拿到每部作品完整的 HLS 播放地址（站点自行签发 CDN 票据），不需要登录、不消耗金币；合集型作品按站点的 collectionMembers 还原全部集数。首页分区、分类翻页、关键词搜索齐备。注意：短剧（/drama/）第 2 集起要金币，插件只收影集。",
+      "url": "plugins/huangpp.js"
+    },
+    {
+      "id": "ikunzy.source",
+      "name": "ikun资源站",
+      "version": "1.0.1",
+      "description": "ikun资源站（ikunzy.com）采集接口单文件数据源：首页分区、电影/剧集/综艺/动漫分类树、关键词搜索、详情与 m3u8 直连播放；6.7 万条片库，父栏目按子栏目顺序走通全部条目，空栏目自动不展示。",
+      "url": "plugins/ikunzy.source.js"
+    },
+    {
+      "id": "j18",
+      "name": "18J.TV",
+      "version": "1.0.2",
+      "description": "18J.TV（18j.tv）：分类（运行时从 /label/sort/ 解析，内置兜底）、搜索、短剧多集、HLS 播放。",
+      "url": "plugins/j18.js"
+    },
+    {
+      "id": "local.dapian",
+      "name": "大片网",
+      "version": "0.1.4",
+      "description": "mxpro 模板点播源，两条播放线路，播放地址需 base64 + URL 解码",
+      "url": "plugins/local.dapian.js"
+    },
+    {
+      "id": "local.kanju",
+      "name": "看剧AI",
+      "version": "0.1.5",
+      "description": "看剧AI 的公开片库、搜索、详情和播放；播放使用站点游客会话与正常额度。",
+      "url": "plugins/local.kanju.js"
+    },
+    {
+      "id": "local.kanmovie",
+      "name": "西瓜影视",
+      "version": "0.1.4",
+      "description": "",
+      "url": "plugins/local.kanmovie.js"
+    },
+    {
+      "id": "local.ppnix",
+      "name": "PPnix",
+      "version": "0.1.2",
+      "description": "",
+      "url": "plugins/local.ppnix.js"
+    },
+    {
+      "id": "lz.source",
+      "name": "量子资源网",
+      "version": "1.0.1",
+      "description": "量子资源网（lzcaiji.com）采集接口单文件数据源：首页分区、电影/剧集/综艺/动漫/体育分类树、关键词搜索、详情与 m3u8 直连播放；16.6 万条片库，父栏目按子栏目顺序走通全部条目，分片是明文 MPEG-TS。",
+      "url": "plugins/lz.source.js"
+    },
+    {
+      "id": "madou",
+      "name": "麻豆社",
+      "version": "1.0.3",
+      "description": "麻豆社：分类、搜索、详情与 HLS 播放。",
+      "url": "plugins/madou.js"
+    },
+    {
+      "id": "manko.source",
+      "name": "Manko",
+      "version": "1.1.0",
+      "description": "Manko（manko.fun）：分区、分类/类型目录、标题搜索、详情与 HLS 播放。",
+      "url": "plugins/manko.source.js"
+    },
+    {
+      "id": "meiguo",
+      "name": "美果",
+      "version": "0.1.4",
+      "description": "美果（shiresm.lol）：MacCMS 页面站，分类、列表、搜索、详情与 m3u8 直连播放。",
+      "url": "plugins/meiguo.js"
+    },
+    {
+      "id": "mfdmgw.source",
+      "name": "免费动漫",
+      "version": "1.0.1",
+      "description": "免费动漫（mfdmgw.com）：苹果CMS + mxpro 模板。首页轮播与五个语言分区、热榜与追剧周表，全站列表走站内 ajax 接口分页；搜索改用 ajax 建议接口，绕开站内图形验证码；详情含分集，播放页从 player_aaaa 取直连 m3u8，同一部同时存在非凡与暴风两路来源时都会给出，可在播放器里切换。",
+      "url": "plugins/mfdmgw.source.js"
+    },
+    {
+      "id": "miguo",
+      "name": "米果",
+      "version": "0.1.7",
+      "description": "米果（dmxq40.com）：MacCMS 页面站，分类、列表、搜索、详情与 m3u8 直连播放。",
+      "url": "plugins/miguo.js"
+    },
+    {
+      "id": "mrds",
+      "name": "每日大赛",
+      "version": "1.0.3",
+      "description": "每日大赛（mrds.com，吃瓜站，含多条镜像线路可切换）：15 个栏目、搜索、详情与 HLS 播放。",
+      "url": "plugins/mrds.js"
+    },
+    {
+      "id": "mwxk62",
+      "name": "KKAV",
+      "version": "1.1.6",
+      "description": "KKAV 动态入口点播源，保留 JSON/ENC3 接口兼容。当前官方域名可达但旧接口返回 HTML，首页和分类尚未恢复；本版修正接口结构变化、HTTP 错误与网络故障的诊断分类，未新增可用接口。",
+      "url": "plugins/mwxk62.js"
+    },
+    {
+      "id": "netflixgc.source",
+      "name": "奈飞工厂",
+      "version": "1.0.2",
+      "description": "奈飞工厂（netflixgc.com）：首页与分类走站内 ds_api/vod 接口（POST 返回 JSON），搜索走 /vodsearch，播放页 player_aaaa 的 encrypt=2 用 base64+unescape 解开就是 m3u8。",
+      "url": "plugins/netflixgc.source.js"
+    },
+    {
+      "id": "pianku.source",
+      "name": "片库",
+      "version": "1.2.0",
+      "description": "片库（4k01.pianku.online）：苹果CMS 模板自建站。首页分区、四个主分类与子分类、关键词搜索、详情与分集 HLS。播放页把片源写在 player_aaaa 里，其中「备用线路」「自营4K60帧」两条是直连 m3u8，腾讯/优酷/B站/爱奇艺那几条跳正版平台，按 external 交给系统打开。自有线路一律排在前面并作为默认线路；正版平台线路排在末尾，先按 kind:\"page\" 交给解析器插件，再留一条 kind:\"external\" 给系统浏览器。首页只展示抽查到自有片源的分区，正版平台专区（B站等）与纯正版页的条目不进首页。",
+      "url": "plugins/pianku.source.js"
+    },
+    {
+      "id": "porna91",
+      "name": "91Porna",
+      "version": "1.0.5",
+      "description": "91Porna（91porna.com）：12 个榜单分类、搜索、详情与 HLS 播放（播放接口 + CDN 鉴权头）。",
+      "url": "plugins/porna91.js"
+    },
+    {
+      "id": "pornhub",
+      "name": "Pornhub",
+      "version": "1.0.3",
+      "description": "Pornhub：分类、搜索、详情与 HLS 播放。",
+      "url": "plugins/pornhub.js"
+    },
+    {
+      "id": "pornlulu",
+      "name": "撸撸视频 Pornlulu",
+      "version": "1.0.2",
+      "description": "Pornlulu（撸撸）：首页、分类、排行、搜索、详情与 HLS 播放。站点前置 CDNLah「工作量验证」（SHA-256 PoW），插件内自动求解并缓存通行 Cookie。",
+      "url": "plugins/pornlulu.js"
+    },
+    {
+      "id": "porny",
+      "name": "91Porny（九色）",
+      "version": "1.0.3",
+      "description": "91Porny / 九色（91porny.com）：14 个榜单分类、搜索、详情与 HLS 播放。",
+      "url": "plugins/porny.js"
+    },
+    {
+      "id": "ppp.source",
+      "name": "PPP.Porn",
+      "version": "1.0.0",
+      "description": "PPP.Porn（ppp.porn）精選亞洲素人成人影片：最新上架、熱門、分類、搜尋與 HLS 直鏈。",
+      "url": "plugins/ppp.source.js"
+    },
+    {
+      "id": "rou",
+      "name": "Rou Video",
+      "version": "1.0.4",
+      "description": "Rou Video（肉視頻 rou.video）：分类（主分类/题材）、排序、搜索、首页与详情播放。播放清单与 TS 分片被包在 PNG 自定义块 roUd 里，由插件 transformResource 解包（bit0=1 时 zlib 解压，纯 JS inflate；实测分片均为未压缩直接截取）。",
+      "url": "plugins/rou.js"
+    },
+    {
+      "id": "tangxin",
+      "name": "糖心Vlog",
+      "version": "1.0.2",
+      "description": "糖心Vlog（tangxinvlog.pro）：全部作品 / 博主 / 题材标签分类，站内搜索（基于站点 search-index.json），HLS(AES-128) 播放。",
+      "url": "plugins/tangxin.js"
+    },
+    {
+      "id": "taoguo",
+      "name": "桃果",
+      "version": "0.1.4",
+      "description": "桃果（lujj31.buzz）：MacCMS 页面站，分类、列表、搜索、详情与 m3u8 直连播放。",
+      "url": "plugins/taoguo.js"
+    },
+    {
+      "id": "wwgz",
+      "name": "农民影视",
+      "version": "1.0.4",
+      "description": "农民影视：分类、搜索、多线路详情与 nmvod 播放解析。",
+      "url": "plugins/wwgz.js"
+    },
+    {
+      "id": "xhamster",
+      "name": "xHamster",
+      "version": "1.0.4",
+      "description": "xHamster：分类、搜索、详情与多清晰度播放。",
+      "url": "plugins/xhamster.js"
+    },
+    {
+      "id": "xx9",
+      "name": "主播视频",
+      "version": "1.0.6",
+      "description": "主播视频（xx9.com）：点播源。分类、搜索、专题、详情与 HLS 播放。接口为 AES-ECB 加密网关（密钥按时间戳尾数轮换），自动获取 jwtToken 与游客 accessToken；封面为单字节 XOR 加密。",
+      "url": "plugins/xx9.js"
+    },
+    {
+      "id": "youguo",
+      "name": "柚果",
+      "version": "0.1.3",
+      "description": "柚果（Youavhub）：MacCMS JSON 接口，分类、列表、搜索、详情与 m3u8 直连播放。",
+      "url": "plugins/youguo.js"
+    },
+    {
+      "id": "zhenguojian.apple",
+      "name": "小苹果",
+      "version": "0.6.22",
+      "description": "小苹果影视 App 接口：分类、搜索、详情与 HLS 播放。上游为 HTTP。",
+      "url": "plugins/zhenguojian.apple.js"
+    },
+    {
+      "id": "zhenguojian.beabox",
+      "name": "笔盒",
+      "version": "0.6.22",
+      "description": "笔盒影视（beabox）站源移植",
+      "url": "plugins/zhenguojian.beabox.js"
+    },
+    {
+      "id": "zhenguojian.cg51",
+      "name": "51吃瓜",
+      "version": "0.6.22",
+      "description": "51吃瓜圖文短片來源（測試站源）",
+      "url": "plugins/zhenguojian.cg51.js"
+    },
+    {
+      "id": "zhenguojian.chaoliu",
+      "name": "潮流AV",
+      "version": "0.6.22",
+      "description": "潮流AV（mjv 系列站台）站源移植",
+      "url": "plugins/zhenguojian.chaoliu.js"
+    },
+    {
+      "id": "zhenguojian.dramasq",
+      "name": "DramasQ",
+      "version": "0.6.22",
+      "description": "DramasQ 線上看：陸劇、台劇、韓劇、日劇、泰劇、港劇、美劇、電影、綜藝、動漫",
+      "url": "plugins/zhenguojian.dramasq.js"
+    },
+    {
+      "id": "zhenguojian.dsd",
+      "name": "帝果",
+      "version": "0.6.22",
+      "description": "帝果：線上影片目錄、搜尋與播放來源",
+      "url": "plugins/zhenguojian.dsd.js"
+    },
+    {
+      "id": "zhenguojian.faguo",
+      "name": "发果",
+      "version": "0.6.22",
+      "description": "发果：短劇 maccms 網頁站源",
+      "url": "plugins/zhenguojian.faguo.js"
+    },
+    {
+      "id": "zhenguojian.fanguo",
+      "name": "飯果",
+      "version": "0.6.22",
+      "description": "飯果（西飯）短劇：標籤目錄、搜尋、分集與播放",
+      "url": "plugins/zhenguojian.fanguo.js"
+    },
+    {
+      "id": "zhenguojian.hanime",
+      "name": "Hanime1",
+      "version": "0.6.22",
+      "description": "Hanime1：分类、搜索、详情与直链播放。",
+      "url": "plugins/zhenguojian.hanime.js"
+    },
+    {
+      "id": "zhenguojian.hanxiaoquan",
+      "name": "韓小圈",
+      "version": "0.6.22",
+      "description": "韩小圈：最新韩剧、韩国电影、韩国综艺、韩国动漫，多线路分集与播放解析",
+      "url": "plugins/zhenguojian.hanxiaoquan.js"
+    },
+    {
+      "id": "zhenguojian.heguo",
+      "name": "河果",
+      "version": "0.6.22",
+      "description": "河果短劇：Next.js 頁面資料目錄、詳情與分集",
+      "url": "plugins/zhenguojian.heguo.js"
+    },
+    {
+      "id": "zhenguojian.heitao",
+      "name": "黑桃影视",
+      "version": "0.6.22",
+      "description": "黑桃影视（heitaodj）站源移植",
+      "url": "plugins/zhenguojian.heitao.js"
+    },
+    {
+      "id": "zhenguojian.huaguo",
+      "name": "花果",
+      "version": "0.6.22",
+      "description": "花果：短劇 maccms 網頁站源",
+      "url": "plugins/zhenguojian.huaguo.js"
+    },
+    {
+      "id": "zhenguojian.huangdou",
+      "name": "黃豆",
+      "version": "0.6.22",
+      "description": "黃豆短劇（hdaisp.com 官方選線），需解開上游 App 公開的 AES-CBC / HMAC-SHA256 請求協定",
+      "url": "plugins/zhenguojian.huangdou.js"
+    },
+    {
+      "id": "zhenguojian.huangju",
+      "name": "劇果",
+      "version": "0.6.22",
+      "description": "劇果短劇（huangju.net），使用上游匿名訪客授權與 CloudFront 簽章媒体憑證",
+      "url": "plugins/zhenguojian.huangju.js"
+    },
+    {
+      "id": "zhenguojian.ikanbot",
+      "name": "ikanbot",
+      "version": "0.6.22",
+      "description": "ikanbot 站源移植",
+      "url": "plugins/zhenguojian.ikanbot.js"
+    },
+    {
+      "id": "zhenguojian.missav",
+      "name": "MissAV",
+      "version": "0.6.22",
+      "description": "MissAV 站源移植",
+      "url": "plugins/zhenguojian.missav.js"
+    },
+    {
+      "id": "zhenguojian.piguo",
+      "name": "皮果",
+      "version": "0.6.22",
+      "description": "皮果：短劇 maccms 網頁站源",
+      "url": "plugins/zhenguojian.piguo.js"
+    },
+    {
+      "id": "zhenguojian.wangguo",
+      "name": "网果",
+      "version": "0.6.22",
+      "description": "网果：短劇 maccms 網頁站源",
+      "url": "plugins/zhenguojian.wangguo.js"
+    },
+    {
+      "id": "zhenguojian.xingguo",
+      "name": "星果",
+      "version": "0.6.22",
+      "description": "星果短劇：標誌資源目錄、搜尋、章節列表與播放",
+      "url": "plugins/zhenguojian.xingguo.js"
+    },
+    {
+      "id": "zhenguojian.yeguo",
+      "name": "野果",
+      "version": "0.6.22",
+      "description": "野果短劇：分類、劇集與播放來源",
+      "url": "plugins/zhenguojian.yeguo.js"
+    },
+    {
+      "id": "zuida.source",
+      "name": "最大资源",
+      "version": "1.0.1",
+      "description": "最大资源（zuida.xyz）：苹果CMS 采集接口直连 /api.php/provide/vod/，12.7 万条。接口的 class 数组是扁平的、不带父级字段，所以按站点自己的栏目结构分成电影/剧集/综艺/动漫/短剧等几个大栏，分类名仍然每次从接口现取。列表、详情全走 JSON；搜索走站内 ajax/suggest 取 id 再用 ids 回填，避开会弹验证码的网页搜索。播放是 v*.zuidazym3u8.com 上的直连 HLS，清单 METHOD=NONE、明文 TS 落在 snv*.tscjzy.com，无需请求头。体育目录不提供。镜像 www.zuidazy.co 与主站同库同 id，可换线。注意：站点对同一 IP 的连续接口请求很敏感（实测几十发/十秒就会被 Cloudflare 520 整站拦住一段时间），分栏就是为了别让分类页一口气打五十多个预览。",
+      "url": "plugins/zuida.source.js"
+    },
+    {
+      "id": "zy155.source",
+      "name": "155资源站",
+      "version": "1.0.0",
+      "description": "155资源站采集接口单文件数据源：首页分区、24 个栏目、关键词搜索、详情与 m3u8 直连播放；19 万条片库，分发域名互为镜像，取流探不通自动换线。",
+      "url": "plugins/zy155.source.js"
+    },
+    {
+      "id": "zy360.source",
+      "name": "360资源站",
+      "version": "1.0.1",
+      "description": "360资源站（360zy.com）采集接口单文件数据源：首页分区、电影/连续剧/综艺/动漫/伦理片/短剧六大类共 47 个栏目、关键词搜索、详情与 m3u8 直连播放；7.6 万条片库，主用接口加 7 个同库镜像域名，取流探不通自动换线；父栏目自身不挂条目，按子栏目顺序接续翻页；不提供体育（17 及 NBA/足球/篮球 18、41、42），条目在列表、搜索、详情、取流四条路上都挡住；分片为明文 MPEG-TS，部分集数用 EXT-X-KEY 的 AES-128，宿主与播放器直取。",
+      "url": "plugins/zy360.source.js"
+    }
+  ]
+}
